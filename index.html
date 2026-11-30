@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="FruzyFlip is a blue-themed, play-credit-only arcade demo.">
+  <title>FruzyFlip — Play the flip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="FruzyFlip home">
+        <span class="brand-mark">F</span><span>fruzy<span class="brand-light">flip</span></span>
+      </a>
+      <div class="nav-label">PLAY</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#home" data-view="home"><span class="nav-icon">▦</span> Lobby</a>
+        <a class="nav-item" href="#coinflip" data-view="coinflip"><span class="nav-icon">◉</span> Coinflip</a>
+        <a class="nav-item" href="#mines" data-view="mines"><span class="nav-icon">✳</span> Mines</a>
+        <a class="nav-item" href="#leaderboard" data-view="leaderboard"><span class="nav-icon">♜</span> Leaderboard</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="note-dot"></span><div><strong>Demo mode</strong><small>Play credits only</small></div></div>
+        <a class="nav-item" href="#about" data-view="about"><span class="nav-icon">ⓘ</span> About &amp; safety</a>
+        <div class="sidebar-footer">FRUZYFLIP © 2026<br><span>Not affiliated with Roblox.</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>ARCADE</span><span class="crumb-slash">/</span><strong id="pageLabel">LOBBY</strong></div>
+        <div class="top-actions">
+          <div class="balance-pill"><span class="coin-icon">✦</span><span id="balance">1,000</span><small>DEMO</small></div>
+          <button class="profile-button" id="profileButton" aria-label="Edit demo nickname"><span class="avatar">F</span><span class="profile-name" id="profileName">Guest</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <section class="view active-view" id="view-home">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="eyebrow"><span class="live-dot"></span> THE ARCADE IS OPEN</div>
+            <h1>Make your<br><span>next move.</span></h1>
+            <p>Jump into quick games, test your luck, and climb the board.<br>Just for fun — every credit is virtual.</p>
+            <a class="primary-button" href="#coinflip" data-view="coinflip">Explore games <span>→</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-coin">F</div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div><div class="spark spark-three">✦</div></div>
+          <div class="hero-index">01 <span>/</span> 03</div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow muted-eyebrow">PICK YOUR GAME</div><h2>Featured games</h2></div><span class="game-count">02 GAMES</span></div>
+        <div class="game-grid">
+          <article class="game-card coin-card">
+            <div class="game-art coin-art"><div class="coin coin-back">F</div><div class="coin coin-front">✦</div><span class="art-label">01 / QUICK PLAY</span></div>
+            <div class="game-info"><div><h3>Coinflip</h3><p>Call it right. Double your demo credits.</p></div><a class="round-arrow" href="#coinflip" data-view="coinflip" aria-label="Play Coinflip">↗</a></div>
+          </article>
+          <article class="game-card mines-card">
+            <div class="game-art mines-art"><div class="mine-tile tile-a">✦</div><div class="mine-tile tile-b">?</div><div class="mine-tile tile-c">✦</div><div class="mine-tile tile-d">?</div><div class="mine-tile tile-e">✦</div><span class="art-label">02 / STRATEGY</span></div>
+            <div class="game-info"><div><h3>Mines</h3><p>Find gems, avoid the mines, cash out.</p></div><a class="round-arrow" href="#mines" data-view="mines" aria-label="Play Mines">↗</a></div>
+          </article>
+        </div>
+
+        <section class="daily-card">
+          <div class="daily-icon">✦</div><div class="daily-copy"><div class="eyebrow muted-eyebrow">A LITTLE SOMETHING</div><h3>Your daily demo boost</h3><p>Come back each day to collect 250 play credits.</p></div><button class="secondary-button" id="dailyButton">Claim 250 <span>→</span></button>
+        </section>
+        <footer class="page-footer"><span>FruzyFlip is a fictional arcade demo.</span><span>Play responsibly · No cash value · No item trading</span></footer>
+      </section>
+
+      <section class="view" id="view-coinflip">
+        <div class="game-page-heading"><div><div class="eyebrow muted-eyebrow">GAME 01 / QUICK PLAY</div><h1>Coinflip</h1><p>Pick a side and flip for fun. Demo credits have no cash value.</p></div><div class="mini-balance"><span>YOUR DEMO CREDITS</span><strong>✦ <b id="balanceSecondary">1,000</b></strong></div></div>
+        <div class="play-layout">
+          <div class="play-panel coinflip-panel">
+            <div class="flip-stage"><div class="flip-halo"></div><div class="flip-coin" id="flipCoin"><span>F</span></div><div class="flip-result" id="flipResult">CHOOSE YOUR SIDE</div></div>
+            <div class="choice-row"><button class="choice-button selected" data-side="heads"><span class="choice-symbol">F</span><span>Heads</span></button><button class="choice-button" data-side="tails"><span class="choice-symbol tail-symbol">✦</span><span>Tails</span></button></div>
+            <div class="bet-controls"><label for="coinBet">DEMO CREDIT AMOUNT</label><div class="bet-input-wrap"><span>✦</span><input id="coinBet" type="number" min="10" step="10" value="100" inputmode="numeric"><div class="quick-bets"><button data-bet="25">25</button><button data-bet="100">100</button><button data-bet="500">500</button></div></div></div>
+            <button class="primary-button full-button" id="flipButton">Flip coin <span>→</span></button>
+            <p class="game-disclaimer">Demo-only game. Results are random and credits cannot be purchased, transferred, or redeemed.</p>
+          </div>
+          <aside class="info-panel"><div class="eyebrow muted-eyebrow">HOW TO PLAY</div><h3>One call.<br>One flip.</h3><ol class="steps"><li><span>01</span> Choose heads or tails.</li><li><span>02</span> Set a demo-credit amount.</li><li><span>03</span> Match the result to win.</li></ol><div class="fairness-box"><span class="fairness-icon">ⓘ</span><p>This is a local demo. It does not connect to Roblox or any payment service.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-mines">
+        <div class="game-page-heading"><div><div class="eyebrow muted-eyebrow">GAME 02 / STRATEGY</div><h1>Mines</h1><p>Reveal gems, avoid the hidden mines, and cash out your demo round.</p></div><div class="mini-balance"><span>YOUR DEMO CREDITS</span><strong>✦ <b class="balance-inline">1,000</b></strong></div></div>
+        <div class="play-layout mines-layout">
+          <div class="play-panel mines-panel"><div class="mines-status"><span id="minesStatus">SET UP YOUR ROUND</span><span id="multiplier">1.00×</span></div><div class="mines-grid" id="minesGrid" aria-label="Mines game board"></div>
+            <div class="mines-controls"><div class="bet-controls"><label for="minesBet">DEMO CREDIT AMOUNT</label><div class="bet-input-wrap"><span>✦</span><input id="minesBet" type="number" min="10" step="10" value="100" inputmode="numeric"></div></div><div class="mine-select"><label for="mineCount">MINES</label><select id="mineCount"><option value="3">3 mines</option><option value="5">5 mines</option><option value="8">8 mines</option><option value="12">12 mines</option></select></div></div>
+            <div class="mines-buttons"><button class="primary-button full-button" id="startMines">Start round <span>→</span></button><button class="secondary-button full-button hidden" id="cashOut">Cash out <span>→</span></button></div><p class="game-disclaimer">No real items or money are involved. A new board is randomly generated for each demo round.</p>
+          </div>
+          <aside class="info-panel"><div class="eyebrow muted-eyebrow">THE OBJECTIVE</div><h3>Find the<br>good stuff.</h3><p class="aside-description">Pick a tile to reveal what's beneath. Every gem increases your demo multiplier. Hit a mine and the round ends.</p><div class="fairness-box"><span class="fairness-icon">ⓘ</span><p>Cash out any time after finding a gem to keep your demo-credit winnings.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-leaderboard">
+        <div class="game-page-heading"><div><div class="eyebrow muted-eyebrow">THE COMMUNITY</div><h1>Leaderboard</h1><p>Just-for-fun demo standings. Scores reset periodically.</p></div><span class="period-pill">THIS WEEK</span></div>
+        <div class="leaderboard-panel"><div class="leader-head"><span>RANK</span><span>PLAYER</span><span>DEMO SCORE</span></div><div id="leaderRows"></div><p class="leader-note">Sample leaderboard data for the demo — not connected to real accounts.</p></div>
+      </section>
+
+      <section class="view" id="view-about">
+        <div class="game-page-heading"><div><div class="eyebrow muted-eyebrow">GOOD TO KNOW</div><h1>About &amp; safety</h1><p>FruzyFlip is an original, play-credit-only arcade prototype.</p></div></div>
+        <div class="about-grid"><article class="about-card"><span>01</span><h3>Demo credits only</h3><p>Credits are fictional, have no cash value, and cannot be purchased, transferred, or redeemed.</p></article><article class="about-card"><span>02</span><h3>No external accounts</h3><p>This prototype does not ask for Roblox credentials and is not connected to Roblox or any game inventory.</p></article><article class="about-card"><span>03</span><h3>Prototype, not production</h3><p>Balances and settings are stored only in this browser. Don't use passwords or personal information here.</p></article></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
